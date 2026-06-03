@@ -1,0 +1,101 @@
+html {
+    background-color: rgb(281, 20, 39);
+}
+
+.title {
+    text-align: center;
+}
+
+h1 {
+    text-decoration: underline;
+}
+
+.digits {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    flex-direction: row;
+    background-color: black;
+    width: 100%;
+    height: fit-content;
+    color: white;
+    border-radius: 5px;
+}
+
+#separator {
+    font-size: xxx-large;
+    align-items: center;
+}
+
+.hours, .minutes, .seconds {
+    gap: 15px;
+    display: flex;
+    flex-direction: row;
+}
+
+.segment {
+    opacity: 0.1;
+    background-color: white;
+    position: absolute;
+}
+
+.segment.on {
+    opacity: 1;
+}
+
+.segments {
+    width: 100px;
+    height: 200px;
+    position: relative;
+}
+
+.segment.a {
+    top: 0;
+    left: 20px;
+    width: 60px;
+    height: 20px;
+}
+
+.segment.b {
+    top: 20px;
+    right: 0;
+    width: 20px;
+    height: 70px;
+}
+
+.segment.c {
+    top: 110px;
+    right: 0;
+    width: 20px;
+    height: 70px;
+}
+
+.segment.d {
+    bottom: 0;
+    left: 20px;
+    width: 60px;
+    height: 20px;
+}
+
+.segment.e {
+    top: 110px;
+    left: 0;
+    width: 20px;
+    height: 70px;
+}
+
+.segment.f {
+    top: 20px;
+    left: 0;
+    width: 20px;
+    height: 70px;
+}
+
+.segment.g {
+    top: 90px;
+    left: 20px;
+    width: 60px;
+    height: 20px;
+}
