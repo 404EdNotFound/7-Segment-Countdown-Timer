@@ -12,21 +12,25 @@ h1 {
 
 .digits {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     align-items: center;
     justify-content: center;
     margin: auto;
     flex-direction: row;
     background-color: black;
-    width: 100%;
+    width: fit-content;
     height: fit-content;
     color: white;
-    border-radius: 5px;
+    border-radius: 20px;
+    border-width: 10px;
+    border-style: double;
+    padding: 10px;
 }
 
 #separator {
     font-size: xxx-large;
     align-items: center;
+    margin: auto;
 }
 
 .hours, .minutes, .seconds {
@@ -98,4 +102,69 @@ h1 {
     left: 20px;
     width: 60px;
     height: 20px;
+}
+
+#button, #input, #submission {
+    margin: auto;
+    align-items: center;
+    border-radius: 20px;
+    width: fit-content;
+    padding: 10px;
+}
+
+button {
+    width: 50px;
+    height: 50px;
+    border-style:groove;
+}
+
+button:hover, #submit:hover {
+    cursor: pointer;
+}
+
+#startButton:hover,
+#resetButton:hover, #submit:hover {
+    background-color: white;
+}
+
+#startButton:active, #resetButton:active, #submit:active {
+    background-color: black;
+    color: white;
+}
+
+#startButton {
+    background-color: green;
+}
+
+#resetButton {
+    background-color: red;
+}
+
+#hour, #minute, #second {
+    position: relative;
+    padding: 5px 15px;
+    margin: auto;
+    width: fit-content;
+    background-color: black;
+    border: 1px solid #000;
+    transition: 0.2s;
+    color: white;
+}
+
+#hour:active,
+#minute:active,
+#second:active {
+    background-color: yellow;
+    color: black;
+}
+
+#submission {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+#submit {
+    padding: 10px 15px;
+    background-color: coral;
 }
