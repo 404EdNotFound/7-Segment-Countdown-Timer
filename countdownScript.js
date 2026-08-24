@@ -1,3 +1,4 @@
+// Retrives Elements by ID defiend in HTML
 const hourId = document.getElementById("hour")
 const minuteId = document.getElementById("minute")
 const secondId = document.getElementById("second")
@@ -8,8 +9,9 @@ let minute = 0
 let second = 0
 let time = 0
 
-let running = false
+let running = false // Used for Running the Timer wherever necessary
 
+// Dictionary used for mapping each number to which 7-Segment Parts to Display
 const digits = {
     0: ["a", "b", "c", "d", "e", "f"],
     1: ["b", "c"],
@@ -23,12 +25,13 @@ const digits = {
     9: ["a", "b", "c", "d", "f", "g"]
   }
 
+// Used for setting the 7-segment display
 function setTime() {
     hour = Number(hourId.value)
     minute = Number(minuteId.value)
     second = Number(secondId.value)
 
-    time = (hour * 3600) + (minute * 60) + second
+    time = (hour * 3600) + (minute * 60) + second // Converts the Time into Seconds and then back into the 7-segment format to be displayed
 
     hour = Math.floor(time / 3600)
     minute = Math.floor((time / 60) % 60)
@@ -38,12 +41,14 @@ function setTime() {
     displayTime()
 }
 
+// Starts the Timer when the button is pressed
 function startTime() {
     running = !running
     startButton.textContent = (running && time > 0) ? "Pause" : "Start"
     timerUpdate()
 }
 
+// Decrements the Timer based on the Time (Converted in Seconds and then converted back into HH:MM:SS format)
 function timerUpdate() {
 
     if (running && time > 0) {
@@ -57,17 +62,22 @@ function timerUpdate() {
 
     else {
         running = false
+        startButton.textContent = "Start"
     }
 }
 
+// Sets the Timer back to its default setting
 function resetTime() {
+    startButton.textContent = "Start"
     setTime()
     displayTime()
 }
 
+// Displays the Timer in the 7-Segment Format
 function displayTime() {
     let numberString = hour.toString().padStart(2, "0") + minute.toString().padStart(2, "0") + second.toString().padStart(2, "0")
 
+    // Each Time displays the digit per number string to be shown for each digit
     for (let i = 0; i < numberString.length; i++) {
         let digit = parseInt(numberString[i])
         let supply = document.querySelector(`#digit-${i}`)
@@ -79,7 +89,7 @@ function displayTime() {
         })
 
         const lights = digits[digit]
-
+        // Displays the Section based on the digit shown
         lights.forEach(lit => {
             const target = supply.querySelector(`.segment.${lit}`)
 
@@ -90,5 +100,5 @@ function displayTime() {
     }
 }
 
-setInterval(timerUpdate, 1000)
-document.addEventListener("DOMContentLoaded", () => {setTime()})
+setInterval(timerUpdate, 1000) // Updates after every second
+document.addEventListener("DOMContentLoaded", () => {setTime()}) //Displays all the content when the Web Page is Loading
