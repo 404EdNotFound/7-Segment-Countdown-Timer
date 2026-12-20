@@ -1,11 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- Showing the Header Tag of the WebPage -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Countdown Timer</title>
+    <link rel="stylesheet" href="countdownStyles.css">
 </head>
+
+<!-- Display for the Title and the Body Tag of the WebPage -->
 <body>
-    <a href="countdownIndex.html"></a>
+    <div class="title">
+        <h1>Online Countdown Timer!!!</h1>
+        <h4>Countdown Timer used for anything!</h4>
+    </div>
+
+    <!-- Section used for Displaying the 7-Segment Digits for the Countdown (Total of 6 Digits were used) -->
+    <section id="countdown">
+        <div class="digits">
+
+            <div class="hours">
+                <div class="segments" id="digit-0">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+                
+                <div class="segments" id="digit-1">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+
+            <div id="separator">:</div>
+
+            <div class="minutes">
+                <div class="segments" id="digit-2">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+
+                <div class="segments" id="digit-3">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+
+            <div id="separator">:</div>
+
+            <div class="seconds">
+                <div class="segments" id="digit-4">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+
+                <div class="segments" id="digit-5">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section for Displaying the Buttons for Starting and Resetting the Timer -->
+    <section id="button">
+        <button id="startButton" onclick="startTime()">Start</button>
+        <button id="resetButton" onclick="resetTime()">Reset</button>
+    </section>
+
+    <!-- Input Sections for the User to set the timer with a Submission Section to show the timer on the display -->
+    <section id = "input">
+        <input type="number" name="hour" id="hour" placeholder="Hour" min = 0 max = 59 required>
+        <input type="number" name="minute" id="minute" placeholder="Minute" min = 0 max = 59 required>
+        <input type="number" name="second" id="second" placeholder="Second" min = 0 max = 59 required>
+    </section>
+
+    <section id = "submission">
+        <input id="submit" type="submit" value="Submit!" onclick="setTime()">
+    </section>
+
+    <script src="countdownScript.js"></script>
 </body>
 </html>
